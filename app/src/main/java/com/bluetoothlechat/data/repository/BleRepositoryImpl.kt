@@ -1,8 +1,8 @@
 package com.bluetoothlechat.data.repository
 
-import com.bluetoothlechat.common.BleManager
-import com.bluetoothlechat.common.BleScanner
-import com.bluetoothlechat.common.PeripheralManager
+import com.bluetoothlechat.common.bluetooth.BleManager
+import com.bluetoothlechat.common.bluetooth.BleScanner
+import com.bluetoothlechat.common.bluetooth.PeripheralManager
 import com.bluetoothlechat.data.mapper.toDomain
 import com.bluetoothlechat.domain.model.Device
 import com.bluetoothlechat.domain.repository.BleRepository

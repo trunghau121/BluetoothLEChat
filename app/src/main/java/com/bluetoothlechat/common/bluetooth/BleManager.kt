@@ -1,4 +1,4 @@
-package com.bluetoothlechat.common
+package com.bluetoothlechat.common.bluetooth
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
@@ -11,6 +11,9 @@ import android.bluetooth.BluetoothProfile
 import android.content.Context
 import android.os.Build
 import androidx.core.content.getSystemService
+import com.bluetoothlechat.common.CHAT_NOTIFY_CHAR_UUID
+import com.bluetoothlechat.common.CHAT_SERVICE_UUID
+import com.bluetoothlechat.common.CHAT_WRITE_CHAR_UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

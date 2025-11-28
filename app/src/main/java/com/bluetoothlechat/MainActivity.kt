@@ -10,7 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
-import com.bluetoothlechat.common.BleManager
+import com.bluetoothlechat.common.bluetooth.BleManager
 import com.bluetoothlechat.presentation.NavigationRoot
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject

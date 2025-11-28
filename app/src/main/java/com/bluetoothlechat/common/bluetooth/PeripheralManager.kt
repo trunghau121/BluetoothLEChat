@@ -1,4 +1,4 @@
-package com.bluetoothlechat.common
+package com.bluetoothlechat.common.bluetooth
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -12,7 +12,6 @@ import android.bluetooth.BluetoothGattServerCallback
 import android.bluetooth.BluetoothGattService
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
-import android.bluetooth.BluetoothProfile.GATT
 import android.bluetooth.le.AdvertiseCallback
 import android.bluetooth.le.AdvertiseData
 import android.bluetooth.le.AdvertiseSettings
@@ -21,6 +20,9 @@ import android.content.Context
 import android.os.Build
 import android.os.ParcelUuid
 import androidx.annotation.RequiresPermission
+import com.bluetoothlechat.common.CHAT_NOTIFY_CHAR_UUID
+import com.bluetoothlechat.common.CHAT_SERVICE_UUID
+import com.bluetoothlechat.common.CHAT_WRITE_CHAR_UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -95,7 +97,8 @@ class PeripheralManager(private val context: Context) {
 
         gattServer = mgr.openGattServer(context, gattServerCallback).also { server ->
             // Create service and characteristics
-            val service = BluetoothGattService(CHAT_SERVICE_UUID, BluetoothGattService.SERVICE_TYPE_PRIMARY)
+            val service =
+                BluetoothGattService(CHAT_SERVICE_UUID, BluetoothGattService.SERVICE_TYPE_PRIMARY)
             val writeChar = BluetoothGattCharacteristic(
                 CHAT_WRITE_CHAR_UUID,
                 BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE,
@@ -127,7 +130,7 @@ class PeripheralManager(private val context: Context) {
     @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     fun stopGattServer() {
         gattServer?.let { server ->
-            bluetoothManager?.getConnectedDevices(GATT)?.forEach { device ->
+            bluetoothManager?.getConnectedDevices(BluetoothProfile.GATT)?.forEach { device ->
                 server.cancelConnection(device)
             }
         }
@@ -165,7 +168,8 @@ class PeripheralManager(private val context: Context) {
         }
 
         val success = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            server.notifyCharacteristicChanged(device, notifyChar, false,  message.toByteArray(Charset.forName("UTF-8")))
+            server.notifyCharacteristicChanged(device, notifyChar, false,  message.toByteArray(
+                Charset.forName("UTF-8")))
         } else {
             // older call works
             @Suppress("DEPRECATION")

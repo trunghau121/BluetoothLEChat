@@ -1,9 +1,9 @@
 package com.bluetoothlechat.di
 
 import android.content.Context
-import com.bluetoothlechat.common.BleManager
-import com.bluetoothlechat.common.BleScanner
-import com.bluetoothlechat.common.PeripheralManager
+import com.bluetoothlechat.common.bluetooth.BleManager
+import com.bluetoothlechat.common.bluetooth.BleScanner
+import com.bluetoothlechat.common.bluetooth.PeripheralManager
 import com.bluetoothlechat.data.repository.BleRepositoryImpl
 import com.bluetoothlechat.domain.repository.BleRepository
 import dagger.Binds
