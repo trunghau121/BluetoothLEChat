@@ -1,4 +1,4 @@
-package com.bluetoothle.common
+package com.bluetoothlechat.common
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -46,11 +46,12 @@ class PeripheralManager(private val context: Context) {
     private val scope = CoroutineScope(Dispatchers.Default + Job())
 
     @SuppressLint("MissingPermission")
-    fun startAdvertising(deviceName: String = "BLEChat-Peripheral") {
+    fun startAdvertising() {
         if (adapter == null || !adapter.isEnabled) {
             scope.launch { events.emit("Bluetooth adapter not available/enabled") }
             return
         }
+
         if (advertiser == null) {
             scope.launch { events.emit("BLE Advertiser not supported on this device") }
             return
@@ -167,8 +168,9 @@ class PeripheralManager(private val context: Context) {
             server.notifyCharacteristicChanged(device, notifyChar, false,  message.toByteArray(Charset.forName("UTF-8")))
         } else {
             // older call works
-            @SuppressLint("MissingPermission")
+            @Suppress("DEPRECATION")
             notifyChar.value = message.toByteArray(Charset.forName("UTF-8"))
+            @Suppress("DEPRECATION")
             server.notifyCharacteristicChanged(device, notifyChar, false)
         }
 

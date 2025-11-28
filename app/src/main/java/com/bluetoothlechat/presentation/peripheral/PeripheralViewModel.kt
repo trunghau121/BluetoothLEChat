@@ -1,11 +1,11 @@
-package com.bluetoothle.presentation.peripheral
+package com.bluetoothlechat.presentation.peripheral
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import com.bluetoothle.domain.repository.BleRepository
+import com.bluetoothlechat.domain.repository.BleRepository
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 

@@ -1,6 +1,6 @@
-package com.bluetoothle.domain.repository
+package com.bluetoothlechat.domain.repository
 
-import com.bluetoothle.domain.model.Device
+import com.bluetoothlechat.domain.model.Device
 import kotlinx.coroutines.flow.Flow
 
 interface BleRepository {

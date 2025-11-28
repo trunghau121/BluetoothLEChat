@@ -1,12 +1,14 @@
-package com.bluetoothle.presentation
+package com.bluetoothlechat.presentation
 
-import androidx.compose.runtime.*
-import com.google.accompanist.permissions.*
-import androidx.compose.material3.*
-import androidx.compose.ui.platform.LocalContext
 import android.content.Intent
-import android.net.Uri
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable

@@ -1,6 +1,6 @@
-package com.bluetoothle.data.mapper
+package com.bluetoothlechat.data.mapper
 
-import com.bluetoothle.common.RawBleDevice
-import com.bluetoothle.domain.model.Device
+import com.bluetoothlechat.common.RawBleDevice
+import com.bluetoothlechat.domain.model.Device
 
 fun RawBleDevice.toDomain(): Device = Device(name = this.name, address = this.address)

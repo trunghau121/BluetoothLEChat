@@ -1,11 +1,11 @@
-package com.bluetoothle.data.repository
+package com.bluetoothlechat.data.repository
 
-import com.bluetoothle.common.BleManager
-import com.bluetoothle.common.BleScanner
-import com.bluetoothle.common.PeripheralManager
-import com.bluetoothle.data.mapper.toDomain
-import com.bluetoothle.domain.model.Device
-import com.bluetoothle.domain.repository.BleRepository
+import com.bluetoothlechat.common.BleManager
+import com.bluetoothlechat.common.BleScanner
+import com.bluetoothlechat.common.PeripheralManager
+import com.bluetoothlechat.data.mapper.toDomain
+import com.bluetoothlechat.domain.model.Device
+import com.bluetoothlechat.domain.repository.BleRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

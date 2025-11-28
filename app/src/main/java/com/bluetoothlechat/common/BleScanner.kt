@@ -1,4 +1,4 @@
-package com.bluetoothle.common
+package com.bluetoothlechat.common
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
@@ -17,7 +17,7 @@ import java.util.UUID
 
 data class RawBleDevice(val name: String?, val address: String, val rssi: Int)
 
-class BleScanner(private val context: Context) {
+class BleScanner(context: Context) {
     private val bluetoothAdapter: BluetoothAdapter? =
         (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
     private val scanner: BluetoothLeScanner? = bluetoothAdapter?.bluetoothLeScanner

@@ -1,4 +1,4 @@
-package com.bluetoothle.presentation.device
+package com.bluetoothlechat.presentation.device
 
 import android.Manifest
 import android.content.Intent
@@ -50,7 +50,6 @@ fun DeviceListScreen(
     onDeviceSelected: (String) -> Unit
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
     val blePermissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) listOf(
         Manifest.permission.BLUETOOTH_SCAN,
@@ -64,8 +63,9 @@ fun DeviceListScreen(
     when {
         permissionState.allPermissionsGranted -> DeviceListContent(viewModel, onDeviceSelected)
         permissionState.shouldShowRationale -> showRationale = true
-        !permissionState.allPermissionsGranted -> if (!permissionState.shouldShowRationale) showSettingsDialog =
-            true
+        !permissionState.allPermissionsGranted -> if (!permissionState.shouldShowRationale) {
+            showSettingsDialog = true
+        }
     }
 
     if (showRationale) {
@@ -75,10 +75,17 @@ fun DeviceListScreen(
             text = { Text("Ứng dụng cần quyền Bluetooth để quét và kết nối thiết bị BLE để chat.") },
             confirmButton = {
                 TextButton(onClick = {
-                    showRationale = false; permissionState.launchMultiplePermissionRequest()
-                }) { Text("Cho phép") }
+                    showRationale = false
+                    permissionState.launchMultiplePermissionRequest()
+                }) {
+                    Text("Cho phép")
+                }
             },
-            dismissButton = { TextButton(onClick = { showRationale = false }) { Text("Đóng") } })
+            dismissButton = {
+                TextButton(onClick = { showRationale = false }) {
+                    Text("Đóng")
+                }
+            })
     }
 
     if (showSettingsDialog) {
@@ -88,7 +95,7 @@ fun DeviceListScreen(
             text = { Text("Bạn đã từ chối quyền vĩnh viễn. Vui lòng mở Cài đặt để cấp quyền.") },
             confirmButton = {
                 TextButton(onClick = {
-                    showSettingsDialog = false;
+                    showSettingsDialog = false
                     val intent = Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         "package:${context.packageName}".toUri()
@@ -121,13 +128,16 @@ private fun DeviceListContent(viewModel: DeviceListViewModel, onDeviceSelected: 
                     Text(
                         "Scan"
                     )
-                }; OutlinedButton(onClick = viewModel::stopScan) { Text("Stop") }
+                }
+                OutlinedButton(onClick = viewModel::stopScan) { Text("Stop") }
             }
             Spacer(Modifier.height(16.dp))
             if (devices.isEmpty()) Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
-            ) { Text("Không tìm thấy thiết bị") } else {
+            ) {
+                Text("Không tìm thấy thiết bị")
+            } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(devices) { d ->
                         Card(

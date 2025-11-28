@@ -1,7 +1,7 @@
-package com.bluetoothle.presentation.device
+package com.bluetoothlechat.presentation.device
 
 import androidx.lifecycle.ViewModel
-import com.bluetoothle.domain.repository.BleRepository
+import com.bluetoothlechat.domain.repository.BleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 

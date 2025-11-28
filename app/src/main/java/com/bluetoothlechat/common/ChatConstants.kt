@@ -1,4 +1,4 @@
-package com.bluetoothle.common
+package com.bluetoothlechat.common
 
 import java.util.UUID
 

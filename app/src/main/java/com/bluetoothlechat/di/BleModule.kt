@@ -1,11 +1,11 @@
-package com.bluetoothle.di
+package com.bluetoothlechat.di
 
 import android.content.Context
-import com.bluetoothle.common.BleManager
-import com.bluetoothle.common.BleScanner
-import com.bluetoothle.common.PeripheralManager
-import com.bluetoothle.data.repository.BleRepositoryImpl
-import com.bluetoothle.domain.repository.BleRepository
+import com.bluetoothlechat.common.BleManager
+import com.bluetoothlechat.common.BleScanner
+import com.bluetoothlechat.common.PeripheralManager
+import com.bluetoothlechat.data.repository.BleRepositoryImpl
+import com.bluetoothlechat.domain.repository.BleRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

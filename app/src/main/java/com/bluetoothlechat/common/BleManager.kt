@@ -11,9 +11,6 @@ import android.bluetooth.BluetoothProfile
 import android.content.Context
 import android.os.Build
 import androidx.core.content.getSystemService
-import com.bluetoothle.common.CHAT_NOTIFY_CHAR_UUID
-import com.bluetoothle.common.CHAT_SERVICE_UUID
-import com.bluetoothle.common.CHAT_WRITE_CHAR_UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -91,7 +88,9 @@ class BleManager(private val context: Context) {
                 BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
             )
         } else {
+            @Suppress("DEPRECATION")
             characteristic.value = data
+            @Suppress("DEPRECATION")
             gatt?.writeCharacteristic(characteristic)
         }
     }
@@ -108,7 +107,9 @@ class BleManager(private val context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 gatt?.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
             } else {
+                @Suppress("DEPRECATION")
                 descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                @Suppress("DEPRECATION")
                 gatt?.writeDescriptor(descriptor)
             }
         }

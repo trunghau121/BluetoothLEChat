@@ -1,2 +1,3 @@
-package com.bluetoothle.domain.model
+package com.bluetoothlechat.domain.model
+
 data class Device(val name: String?, val address: String)

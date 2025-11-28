@@ -1,4 +1,4 @@
-package com.bluetoothle.presentation.peripheral
+package com.bluetoothlechat.presentation.peripheral
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,20 +29,25 @@ fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: (
     val incoming = remember { viewModel.incoming }
     val events = remember { viewModel.events }
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { viewModel.startAdvertising() }) {
                 Text(
                     "Start Advertise"
                 )
-            }; OutlinedButton(onClick = { viewModel.stopAdvertising() }) { Text("Stop") }; Spacer(
-            Modifier.weight(1f)
-        ); Button(onClick = onBack) { Text("Back") }
+            }
+            OutlinedButton(onClick = { viewModel.stopAdvertising() }) { Text("Stop") }
+            Spacer(Modifier.weight(1f))
+            Button(onClick = onBack) { Text("Back") }
         }
+
         Spacer(Modifier.height(12.dp))
         Text("Incoming messages:")
+
         LazyColumn(modifier = Modifier.weight(1f)) {
             items(incoming) { m ->
                 Text(
@@ -51,6 +56,7 @@ fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: (
                 )
             }
         }
+
         Text("Events:")
         LazyColumn(modifier = Modifier.height(120.dp)) {
             items(events) { e ->
@@ -65,11 +71,16 @@ fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: (
             value = out,
             onValueChange = { out = it },
             modifier = Modifier.weight(1f)
-        ); Button(onClick = {
-            if (out.isNotBlank()) {
-                viewModel.notifyToCentral(out); out = ""
+        )
+            Button(
+                onClick = {
+                    if (out.isNotBlank()) {
+                        viewModel.notifyToCentral(out); out = ""
+                    }
+                }
+            ) {
+                Text("Send Notify")
             }
-        }) { Text("Send Notify") }
         }
     }
 }

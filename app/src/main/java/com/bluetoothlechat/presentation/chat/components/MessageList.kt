@@ -1,4 +1,4 @@
-package com.bluetoothle.presentation.chat.components
+package com.bluetoothlechat.presentation.chat.components
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween

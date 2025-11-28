@@ -1,4 +1,4 @@
-package com.bluetoothle.presentation.chat.components
+package com.bluetoothlechat.presentation.chat.components
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn

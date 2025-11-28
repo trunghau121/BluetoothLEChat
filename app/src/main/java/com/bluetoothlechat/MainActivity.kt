@@ -10,13 +10,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
-import com.bluetoothle.presentation.NavigationRoot
+import com.bluetoothlechat.common.BleManager
+import com.bluetoothlechat.presentation.NavigationRoot
 import dagger.hilt.android.AndroidEntryPoint
-import kotlin.collections.plusAssign
-import kotlin.collections.toTypedArray
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject
+    lateinit var bleManager: BleManager
 
     private val enableBluetoothLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -32,19 +34,18 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         splash.setKeepOnScreenCondition { false }
 
-        val btAdapter = BluetoothAdapter.getDefaultAdapter()
-        if (btAdapter != null && !btAdapter.isEnabled) {
+        if (!bleManager.isBluetoothEnable()) {
             val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
             enableBluetoothLauncher.launch(enableBtIntent)
         }
 
         val perms = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            perms plusAssign Manifest.permission.BLUETOOTH_SCAN
-            perms plusAssign Manifest.permission.BLUETOOTH_CONNECT
-            perms plusAssign Manifest.permission.BLUETOOTH_ADVERTISE
+            perms += Manifest.permission.BLUETOOTH_SCAN
+            perms += Manifest.permission.BLUETOOTH_CONNECT
+            perms += Manifest.permission.BLUETOOTH_ADVERTISE
         }
-        perms plusAssign Manifest.permission.ACCESS_FINE_LOCATION
+        perms += Manifest.permission.ACCESS_FINE_LOCATION
         requestPermissions.launch(perms.toTypedArray())
 
         setContent {

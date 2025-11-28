@@ -1,4 +1,4 @@
-package com.bluetoothle.presentation
+package com.bluetoothlechat.presentation
 
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
@@ -8,12 +8,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.bluetoothle.presentation.chat.ChatScreen
-import com.bluetoothle.presentation.device.DeviceListScreen
-import com.bluetoothle.presentation.mode.ModeSelectScreen
-import com.bluetoothle.presentation.peripheral.PeripheralScreen
-import com.bluetoothle.presentation.splash.SplashScreenRoot
-import com.bluetoothle.presentation.theme.AppTheme
+import com.bluetoothlechat.presentation.chat.ChatScreen
+import com.bluetoothlechat.presentation.device.DeviceListScreen
+import com.bluetoothlechat.presentation.mode.ModeSelectScreen
+import com.bluetoothlechat.presentation.peripheral.PeripheralScreen
+import com.bluetoothlechat.presentation.splash.SplashScreenRoot
+import com.bluetoothlechat.presentation.theme.AppTheme
 
 @Composable
 fun NavigationRoot() {
