@@ -1,5 +1,6 @@
-package com.bluetoothlechat.presentation
+package com.bluetoothlechat.presentation.navigation
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -11,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.bluetoothlechat.MainActivity
 import com.bluetoothlechat.presentation.chat.ChatScreen
 import com.bluetoothlechat.presentation.device.DeviceListScreen
 import com.bluetoothlechat.presentation.mode.ModeSelectScreen
@@ -25,20 +27,32 @@ fun NavigationRoot() {
             color = MaterialTheme.colorScheme.background
         ) {
             val backStack = rememberNavBackStack(Screen.Mode)
+            val activity = LocalActivity.current as? MainActivity
 
             NavDisplay(
                 backStack = backStack,
                 entryProvider = entryProvider {
                     entry<Screen.Mode> {
                         ModeSelectScreen(
-                            onSelectCentral = { backStack.add(Screen.DeviceList) },
-                            onSelectPeripheral = { backStack.add(Screen.Peripheral) })
+                            onSelectCentral = {
+                                if (activity?.checkBluetoothEnable() == true) {
+                                    backStack.add(Screen.DeviceList)
+                                }
+                            },
+                            onSelectPeripheral = {
+                                if (activity?.checkBluetoothEnable() == true) {
+                                    backStack.add(Screen.Peripheral)
+                                }
+                            }
+                        )
                     }
 
                     entry<Screen.DeviceList> {
                         PermissionGate {
                             DeviceListScreen(onDeviceSelected = { name ->
-                                backStack.add(Screen.Chat(name = name))
+                                if (activity?.checkBluetoothEnable() == true) {
+                                    backStack.add(Screen.Chat(name = name))
+                                }
                             })
                         }
                     }

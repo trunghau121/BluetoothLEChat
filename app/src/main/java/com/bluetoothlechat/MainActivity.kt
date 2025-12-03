@@ -11,7 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import com.bluetoothlechat.common.bluetooth.BleManager
-import com.bluetoothlechat.presentation.NavigationRoot
+import com.bluetoothlechat.presentation.navigation.NavigationRoot
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -26,18 +26,15 @@ class MainActivity : ComponentActivity() {
 
     private val requestPermissions = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { }
+    ) {
+        checkBluetoothEnable()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         splash.setKeepOnScreenCondition { false }
-
-        if (!bleManager.isBluetoothEnable()) {
-            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
-            enableBluetoothLauncher.launch(enableBtIntent)
-        }
 
         val perms = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -51,5 +48,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             NavigationRoot()
         }
+    }
+
+    fun checkBluetoothEnable(isOpenSetting: Boolean = true): Boolean {
+        if (isOpenSetting && !bleManager.isBluetoothEnable()) {
+            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+            enableBluetoothLauncher.launch(enableBtIntent)
+        }
+        return bleManager.isBluetoothEnable()
     }
 }

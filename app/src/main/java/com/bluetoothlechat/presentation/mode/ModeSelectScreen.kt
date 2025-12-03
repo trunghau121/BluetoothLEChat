@@ -8,9 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.bluetoothlechat.common.util.EmptyFunc
 
 @Composable
-fun ModeSelectScreen(onSelectCentral: () -> Unit, onSelectPeripheral: () -> Unit) {
+fun ModeSelectScreen(onSelectCentral: EmptyFunc, onSelectPeripheral: EmptyFunc) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier

@@ -21,6 +21,6 @@ fun entryPointAccessors(): EntryPointModule {
     return getEntryPointAccessors(context)
 }
 
-fun getEntryPointAccessors(context: Context): EntryPointModule {
+private fun getEntryPointAccessors(context: Context): EntryPointModule {
     return EntryPointAccessors.fromApplication(context, EntryPointModule::class.java)
 }

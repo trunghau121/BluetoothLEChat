@@ -22,10 +22,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bluetoothlechat.common.util.EmptyFunc
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: () -> Unit) {
+fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: EmptyFunc) {
     val incoming = remember { viewModel.incoming }
     val events = remember { viewModel.events }
 
@@ -36,11 +37,13 @@ fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: (
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { viewModel.startAdvertising() }) {
-                Text(
-                    "Start Advertise"
-                )
+                Text("Start Advertise")
             }
-            OutlinedButton(onClick = { viewModel.stopAdvertising() }) { Text("Stop") }
+            OutlinedButton(onClick = {
+                viewModel.stopAdvertising()
+            }) {
+                Text("Stop")
+            }
             Spacer(Modifier.weight(1f))
             Button(onClick = onBack) { Text("Back") }
         }
@@ -50,32 +53,29 @@ fun PeripheralScreen(viewModel: PeripheralViewModel = hiltViewModel(), onBack: (
 
         LazyColumn(modifier = Modifier.weight(1f)) {
             items(incoming) { m ->
-                Text(
-                    m,
-                    modifier = Modifier.padding(6.dp)
-                )
+                Text(m, modifier = Modifier.padding(6.dp))
             }
         }
 
         Text("Events:")
         LazyColumn(modifier = Modifier.height(120.dp)) {
             items(events) { e ->
-                Text(
-                    e,
-                    modifier = Modifier.padding(4.dp)
-                )
+                Text(e, modifier = Modifier.padding(4.dp))
             }
         }
+
         Row {
-            var out by remember { mutableStateOf("") }; OutlinedTextField(
-            value = out,
-            onValueChange = { out = it },
-            modifier = Modifier.weight(1f)
-        )
+            var out by remember { mutableStateOf("") }
+            OutlinedTextField(
+                value = out,
+                onValueChange = { out = it },
+                modifier = Modifier.weight(1f)
+            )
             Button(
                 onClick = {
                     if (out.isNotBlank()) {
-                        viewModel.notifyToCentral(out); out = ""
+                        viewModel.notifyToCentral(out)
+                        out = ""
                     }
                 }
             ) {

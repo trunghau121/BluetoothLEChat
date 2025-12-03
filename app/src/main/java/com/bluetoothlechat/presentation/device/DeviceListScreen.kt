@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bluetoothlechat.common.util.ParamFunc
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import kotlinx.coroutines.launch
@@ -47,7 +48,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun DeviceListScreen(
     viewModel: DeviceListViewModel = hiltViewModel(),
-    onDeviceSelected: (String) -> Unit
+    onDeviceSelected: ParamFunc<String>
 ) {
     val context = LocalContext.current
 
@@ -71,19 +72,19 @@ fun DeviceListScreen(
     if (showRationale) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("Quyền Bluetooth cần thiết") },
-            text = { Text("Ứng dụng cần quyền Bluetooth để quét và kết nối thiết bị BLE để chat.") },
+            title = { Text("Bluetooth permissions") },
+            text = { Text("The app needs Bluetooth permissions to scan and connect BLE device to chat") },
             confirmButton = {
                 TextButton(onClick = {
                     showRationale = false
                     permissionState.launchMultiplePermissionRequest()
                 }) {
-                    Text("Cho phép")
+                    Text("Allow")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showRationale = false }) {
-                    Text("Đóng")
+                    Text("Close")
                 }
             })
     }
@@ -91,28 +92,29 @@ fun DeviceListScreen(
     if (showSettingsDialog) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("Quyền đã bị từ chối") },
-            text = { Text("Bạn đã từ chối quyền vĩnh viễn. Vui lòng mở Cài đặt để cấp quyền.") },
+            title = { Text("Permission rejected") },
+            text = { Text("You have rejected the permission. Open Setting to allow permission") },
             confirmButton = {
                 TextButton(onClick = {
                     showSettingsDialog = false
                     val intent = Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         "package:${context.packageName}".toUri()
-                    ); context.startActivity(intent)
-                }) { Text("Mở Cài đặt") }
+                    )
+                    context.startActivity(intent)
+                }) { Text("Open Setting") }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showSettingsDialog = false
-                }) { Text("Hủy") }
+                }) { Text("Cancel") }
             })
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DeviceListContent(viewModel: DeviceListViewModel, onDeviceSelected: (String) -> Unit) {
+private fun DeviceListContent(viewModel: DeviceListViewModel, onDeviceSelected: ParamFunc<String>) {
     val devices by viewModel.devices.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
 
@@ -136,7 +138,7 @@ private fun DeviceListContent(viewModel: DeviceListViewModel, onDeviceSelected: 
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Không tìm thấy thiết bị")
+                Text("Device not found")
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(devices) { d ->
@@ -144,7 +146,7 @@ private fun DeviceListContent(viewModel: DeviceListViewModel, onDeviceSelected: 
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    viewModel.connect(d.address);
+                                    viewModel.connect(d.address)
                                     scope.launch {
                                         onDeviceSelected(d.name ?: "Unknown")
                                     }

@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bluetoothlechat.common.util.EmptyFunc
 import com.bluetoothlechat.presentation.chat.components.InputBar
 import com.bluetoothlechat.presentation.chat.components.MessageList
 import kotlinx.coroutines.launch
@@ -23,7 +24,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun ChatScreen(
     nameDevice: String,
-    onBack: () -> Unit,
+    onBack: EmptyFunc,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
     val isConnected by remember { viewModel.isConnected }

@@ -10,12 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.bluetoothlechat.common.util.EmptyFunc
+import com.bluetoothlechat.common.util.ParamFunc
 
 @Composable
 fun InputBar(
     input: String,
-    onInputChange: (String) -> Unit,
-    onSend: () -> Unit
+    onInputChange: ParamFunc<String>,
+    onSend: EmptyFunc
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -26,7 +28,7 @@ fun InputBar(
             modifier = Modifier.weight(1f),
             value = input,
             onValueChange = onInputChange,
-            placeholder = { Text("Nhập tin nhắn...") }
+            placeholder = { Text("Input message...") }
         )
         Button(onClick = { if (input.isNotBlank()) onSend() }) {
             Text("Send")
